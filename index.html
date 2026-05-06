@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propósitos Interligados</title>
+
+<style>
+:root {
+  --laranja: #f26522;
+  --preto: #1c1c1c;
+  --cinza: #777;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: var(--preto);
+}
+
+.container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.sub {
+  text-align: center;
+  color: var(--cinza);
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: var(--laranja);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.whatsapp {
+  display: block;
+  width: 65px;
+  margin: 25px auto 0;
+}
+
+/* RESPONSIVO */
+@media (min-width: 768px) {
+  .container {
+    max-width: 500px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>PROPÓSITOS INTERLIGADOS</h1>
+  <p class="sub">Pintura & Barramento</p>
+
+  <input id="nome" placeholder="Digite seu nome">
+  <input id="servico" placeholder="Serviço realizado">
+
+  <button onclick="enviar()">ENVIAR HORAS</button>
+
+  <a id="whatsLink" target="_blank">
+    <img class="whatsapp" src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+  </a>
+
+</div>
+
+<script>
+const numeroEmpresa = "5599999999999"; // 🔥 TROQUE PELO SEU
+
+// Link fixo do WhatsApp
+document.getElementById("whatsLink").href =
+  "https://wa.me/" + numeroEmpresa;
+
+// Função enviar
+function enviar() {
+  const nome = document.getElementById("nome").value.trim();
+  const servico = document.getElementById("servico").value.trim();
+
+  if (!nome || !servico) {
+    alert("Preencha todos os campos");
+    return;
+  }
+
+  const hora = new Date().toLocaleTimeString();
+
+  const mensagem =
+`📋 ENVIAR HORAS
+
+👤 ${nome}
+🛠 ${servico}
+⏰ ${hora}`;
+
+  window.open(
+    "https://wa.me/" + numeroEmpresa + "?text=" + encodeURIComponent(mensagem),
+    "_blank"
+  );
+}
+
+// 🔔 LEMBRETE ÀS 18H
+function verificarHorario() {
+  const agora = new Date();
+  const hora = agora.getHours();
+  const minuto = agora.getMinutes();
+
+  if (hora === 18 && minuto === 0) {
+    alert("⏰ Lembrete: ENVIAR HORAS");
+  }
+}
+
+// verifica a cada 1 minuto
+setInterval(verificarHorario, 60000);
+</script>
+
+</body>
+</html>
